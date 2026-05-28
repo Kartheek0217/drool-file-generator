@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drools DRL Generator</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="noise"></div>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brandMark" aria-hidden="true"></div>
+          <div class="brandText">
+            <div class="brandTitle">Drools DRL Generator</div>
+            <div class="brandSubtitle">Build multiple rules, export one file</div>
+          </div>
+        </div>
+        <div class="topActions">
+          <button class="btn btnGhost" id="btnLoadSample" type="button">Load sample</button>
+          <button class="btn btnGhost" id="btnReset" type="button">Reset</button>
+        </div>
+      </header>
+
+      <main class="shell">
+        <section class="panel left">
+          <div class="card">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Header</div>
+                <div class="cardHint">These lines go to the top of the file</div>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <label class="field">
+                <div class="fieldLabel">Package</div>
+                <input class="input" id="packageName" placeholder="com.example.rules" />
+              </label>
+              <label class="field">
+                <div class="fieldLabel">Filename</div>
+                <input class="input" id="fileName" placeholder="rules.drl" />
+              </label>
+            </div>
+
+            <label class="field">
+              <div class="fieldLabel">Imports</div>
+              <textarea
+                class="textarea"
+                id="imports"
+                rows="5"
+                placeholder="java.util.Calendar&#10;com.intellect.overdraftms.service.dto.DroolsInterestCalculationDTO"
+              ></textarea>
+              <div class="fieldHelp">One per line. You can paste full <span class="mono">import ...;</span> lines or class names.</div>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="cardHead row">
+              <div>
+                <div class="cardTitle">Rules</div>
+                <div class="cardHint">Add as many rules as you need</div>
+              </div>
+              <div class="row">
+                <button class="btn btnPrimary" id="btnAddRule" type="button">Add rule</button>
+              </div>
+            </div>
+
+            <div class="ruleList" id="ruleList" role="list"></div>
+          </div>
+
+          <div class="card" id="editorCard">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Rule editor</div>
+                <div class="cardHint">Write Drools snippets; the app wraps them with <span class="mono">rule/when/then/end</span></div>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <label class="field">
+                <div class="fieldLabel">Rule name</div>
+                <input class="input" id="ruleName" placeholder="Initialize and Apply Offsets" />
+              </label>
+              <label class="field">
+                <div class="fieldLabel">Dialect</div>
+                <select class="select" id="dialect">
+                  <option value="java">java</option>
+                  <option value="mvel">mvel</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Rule sections">
+              <button class="segBtn isActive" id="tabWhen" type="button" role="tab" aria-selected="true">when</button>
+              <button class="segBtn" id="tabThen" type="button" role="tab" aria-selected="false">then</button>
+            </div>
+
+            <div class="codeAreaWrap">
+              <textarea class="codeArea" id="whenBlock" rows="10" spellcheck="false"></textarea>
+              <textarea class="codeArea isHidden" id="thenBlock" rows="10" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel right">
+          <div class="card sticky">
+            <div class="cardHead row">
+              <div>
+                <div class="cardTitle">Output</div>
+                <div class="cardHint">Preview and download the final DRL</div>
+              </div>
+              <div class="row">
+                <button class="btn btnGhost" id="btnCopy" type="button">Copy</button>
+                <button class="btn btnPrimary" id="btnDownload" type="button">Download</button>
+              </div>
+            </div>
+
+            <div class="alerts" id="alerts" aria-live="polite"></div>
+
+            <pre class="preview" id="preview" tabindex="0"></pre>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>Generated locally in your browser. Nothing is uploaded.</div>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
